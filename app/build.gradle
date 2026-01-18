@@ -1,0 +1,88 @@
+apply plugin: 'com.android.application'
+android {
+    compileSdkVersion 34
+
+    namespace 'com.demo.islamicprayer_finasal'
+    defaultConfig {
+        applicationId "com.demo.islamicprayer_finasal"
+        minSdkVersion 23
+        targetSdkVersion 34
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        multiDexEnabled true
+
+
+    }
+    bundle {
+        density {
+            enableSplit true
+        }
+        abi {
+            enableSplit true
+        }
+        language {
+            enableSplit false
+        }
+    }
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+
+        debug {
+            debuggable true
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+
+    }
+
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    defaultConfig {
+        vectorDrawables.useSupportLibrary = true
+    }
+
+
+}
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation 'androidx.core:core:1.8.0'
+    implementation 'androidx.appcompat:appcompat:1.3.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.0'
+    implementation 'com.github.bumptech.glide:glide:4.9.0'
+    implementation 'com.google.android.material:material:1.4.0'
+
+
+    implementation 'com.google.android.gms:play-services-maps:18.1.0'
+    implementation 'com.google.android.gms:play-services-location:21.0.1'
+
+    implementation "com.github.antonKozyriatskyi:CircularProgressIndicator:1.2.2"
+    implementation "com.airbnb.android:lottie:4.1.0"
+    implementation 'com.github.msarhan:ummalqura-calendar:1.1.7'
+    implementation 'com.readystatesoftware.sqliteasset:sqliteassethelper:2.0.0'
+    implementation 'joda-time:joda-time:2.12.5'
+
+    implementation 'com.google.android.gms:play-services-ads:22.6.0'
+    implementation 'androidx.activity:activity:1.8.0'
+
+
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'androidx.navigation:navigation-runtime:2.9.4'// for JSON parsing with Gson
+    implementation 'com.mikhaellopez:circularprogressbar:3.1.0'
+    implementation 'androidx.room:room-common-jvm:2.8.0'
+
+    // Scalars converter (for String, etc.)
+    implementation 'com.squareup.retrofit2:converter-scalars:2.9.0'
+
+
+}

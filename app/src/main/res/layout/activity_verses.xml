@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/banner1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#ffffff"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:id="@+id/layoutContent"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:weightSum="1">
+
+                    <!-- TOP SECTION: TOOLBAR -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <androidx.appcompat.widget.Toolbar
+                            android:id="@+id/toolbar"
+                            android:layout_width="match_parent"
+                            android:layout_height="?attr/actionBarSize"
+                            android:theme="@style/ToolbarStyle"
+                            android:visibility="visible">
+
+                            <TextView
+                                android:id="@+id/toolbar_title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:fontFamily="@font/biko_bold_700"
+                                android:text="Daily Quran Verses"
+                                android:textColor="@color/grey"
+                                android:textSize="18sp" />
+                        </androidx.appcompat.widget.Toolbar>
+                    </LinearLayout>
+
+                    <!-- CONTENT SECTION -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:layout_weight="0.08"
+                        android:background="#ffffff"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:padding="10dp">
+
+                            <!-- BACKGROUND CARD -->
+
+                            <!-- DAILY VERSES CARD -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="380dp"
+                                android:layout_weight="0.45">
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="400dp"
+                                    app:cardCornerRadius="20dp"
+                                    app:cardElevation="0dp">
+
+                                    <LinearLayout
+                                        android:id="@+id/llBg"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="260dp"
+                                        android:background="@drawable/bg_img_day">
+
+                                        <RelativeLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:padding="15dp">
+
+                                            <LinearLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:layout_alignParentTop="true"
+                                                android:layout_centerHorizontal="true">
+
+                                                <LinearLayout
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="wrap_content">
+
+                                                    <TextView
+                                                        android:id="@+id/tvCurrentLocation"
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:layout_weight="1"
+                                                        android:fontFamily="@font/biko_bold_700"
+                                                        android:text="Kayseri Türkiye"
+                                                        android:textAlignment="textEnd"
+                                                        android:textColor="@color/white"
+                                                        android:textSize="16sp" />
+                                                </LinearLayout>
+                                            </LinearLayout>
+
+                                            <LinearLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:layout_alignParentBottom="true"
+                                                android:layout_centerHorizontal="true"
+                                                android:orientation="vertical">
+
+                                                <LinearLayout
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="wrap_content">
+
+                                                    <TextView
+                                                        android:id="@+id/tvISEnDate"
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="24dp"
+                                                        android:layout_weight="1"
+                                                        android:fontFamily="@font/biko_regular_400"
+                                                        android:text="1444 - Ramadhan - 29"
+                                                        android:textColor="@color/white"
+                                                        android:textSize="18sp" />
+                                                </LinearLayout>
+
+                                                <LinearLayout
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="wrap_content"
+                                                    android:layout_marginTop="5dp">
+
+                                                    <TextView
+                                                        android:id="@+id/tvENDate"
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="19dp"
+                                                        android:layout_weight="1"
+                                                        android:fontFamily="@font/biko_regular_400"
+                                                        android:text="20-April-2023"
+                                                        android:textColor="@color/green" />
+
+                                                    <TextView
+                                                        android:id="@+id/tvISARDate"
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="23dp"
+                                                        android:fontFamily="@font/biko_regular_400"
+                                                        android:text="1444-رمضان-29"
+                                                        android:textAlignment="textEnd"
+                                                        android:textColor="@color/green" />
+                                                </LinearLayout>
+                                            </LinearLayout>
+                                        </RelativeLayout>
+                                    </LinearLayout>
+                                </com.google.android.material.card.MaterialCardView>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="480dp"
+                                android:layout_marginTop="10dp"
+                                android:orientation="vertical">
+
+                                <com.google.android.material.card.MaterialCardView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="10dp"
+                                    android:layout_marginEnd="10dp"
+                                    android:layout_marginBottom="10dp"
+                                    app:cardCornerRadius="12dp"
+                                    app:cardElevation="0dp"
+                                    app:strokeColor="@color/white2"
+                                    app:strokeWidth="1dp">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="500dp"
+                                        android:orientation="vertical"
+                                        android:padding="12dp">
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:gravity="center_vertical">
+
+                                            <TextView
+                                                android:layout_width="0dp"
+                                                android:layout_height="wrap_content"
+                                                android:layout_weight="1"
+                                                android:fontFamily="@font/biko_bold_700"
+                                                android:text="Daily Verses"
+                                                android:textColor="@color/grey"
+                                                android:textSize="18sp" />
+
+                                            <ImageButton
+                                                android:id="@+id/btnShareVerse"
+                                                android:layout_width="36dp"
+                                                android:layout_height="36dp"
+                                                android:background="@android:color/transparent"
+                                                android:contentDescription="Share"
+                                                android:src="@android:drawable/ic_menu_share" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:id="@+id/verseContent"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="12dp"
+                                            android:orientation="vertical">
+
+                                            <TextView
+                                                android:id="@+id/tvAyahArabic"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/biko_regular_400"
+                                                android:text=""
+                                                android:textColor="@color/grey"
+                                                android:textDirection="anyRtl"
+                                                android:gravity="right"
+                                                android:lineSpacingExtra="4dp"
+                                                android:textSize="20sp"
+                                                android:textStyle="bold" />
+
+                                            <TextView
+                                                android:id="@+id/tvAyahMeta"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="8dp"
+                                                android:fontFamily="@font/biko_regular_400"
+                                                android:text=""
+                                                android:textColor="@color/green"
+                                                android:textSize="12sp" />
+                                        </LinearLayout>
+                                    </LinearLayout>
+                                </com.google.android.material.card.MaterialCardView>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </RelativeLayout>
+        </LinearLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    <!-- BANNER AT BOTTOM -->
+    <RelativeLayout
+        android:id="@+id/banner1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:gravity="center">
+
+        <RelativeLayout
+            android:id="@+id/banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_gravity="center"
+            android:layout_marginTop="10dp"
+            android:gravity="center" />
+    </RelativeLayout>
+
+</RelativeLayout>

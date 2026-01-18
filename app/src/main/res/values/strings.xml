@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Eiman</string>
+    <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="map_key">AIzaSyD_bpKsgOEFS0npI7GiwrLJNmdoXAxunQs</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="qurankhatam_startReading" />
+    <string name="qurankhatam_planyourownkhatam" />
+    <string name="qurankhatam_start" />
+    <string name="qurankhatam_quranreadingprogress" />
+    <string name="no_data_found" />
+    <string name="selectVerseNumber" />
+    <string name="qurankhatam_completedby" />
+    <string name="quran_khatam" />
+    <string name="qurankhatam_ayatLeft" />
+    <string name="qurankhatam_dayleft" />
+    <string name="qurankhatam_completedsurahlist" />
+    <string name="banner_adunit_id" />
+    <string name="quransp_arabic_text" />
+    <string name="text_none" />
+    <string name="quransp_no_diacritics_or_symbols" />
+    <string name="quransp_default_diacritics_or_symbols" />
+    <string name="qurantp_phonetic_transliteration" />
+    <string name="qurantp_translations" />
+    <string name="text_audio_recitations" />
+    <string name="tafseer" />
+    <string name="qurankhatam_change" />
+    <string name="quransp_arabic_font" />
+    <string name="qurankhatam_setFont" />
+    <string name="no_internet_message" />
+    <string name="select_edition" />
+    <string name="search_icon" />
+</resources>

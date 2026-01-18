@@ -1,0 +1,37 @@
+{
+  "audio_config": {
+    "base_url": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/",
+    "format": "mp3",
+    "reciter": "Mishary Rashid Alafasy"
+  },
+  "popular_surahs": [
+    {"surah": 1, "name": "Al-Fatiha", "ayahs": 7, "priority": "high"},
+    {"surah": 2, "name": "Al-Baqarah", "ayahs": 286, "priority": "high"},
+    {"surah": 3, "name": "Aal-E-Imran", "ayahs": 200, "priority": "medium"},
+    {"surah": 18, "name": "Al-Kahf", "ayahs": 110, "priority": "high"},
+    {"surah": 36, "name": "Ya-Sin", "ayahs": 83, "priority": "high"},
+    {"surah": 55, "name": "Ar-Rahman", "ayahs": 78, "priority": "medium"},
+    {"surah": 67, "name": "Al-Mulk", "ayahs": 30, "priority": "medium"},
+    {"surah": 112, "name": "Al-Ikhlas", "ayahs": 4, "priority": "high"},
+    {"surah": 113, "name": "Al-Falaq", "ayahs": 5, "priority": "high"},
+    {"surah": 114, "name": "An-Nas", "ayahs": 6, "priority": "high"}
+  ],
+  "local_audio_files": {
+    "surah_1": ["1.mp3", "2.mp3", "3.mp3", "4.mp3", "5.mp3", "6.mp3", "7.mp3"],
+    "surah_112": ["6204.mp3"],
+    "surah_113": ["6205.mp3", "6206.mp3", "6207.mp3", "6208.mp3", "6209.mp3"],
+    "surah_114": ["6210.mp3", "6211.mp3", "6212.mp3", "6213.mp3", "6214.mp3", "6215.mp3"]
+  },
+  "ayah_to_global_mapping": {
+    "note": "This maps surah:ayah to global ayah number for audio URLs",
+    "examples": {
+      "1:1": 1,
+      "1:2": 2,
+      "1:7": 7,
+      "2:1": 8,
+      "2:255": 262,
+      "112:1": 6204,
+      "114:6": 6236
+    }
+  }
+}

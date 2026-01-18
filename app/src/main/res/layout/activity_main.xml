@@ -1,0 +1,1322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#fff"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:weightSum="1">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.6"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_marginBottom="0dp"
+                            android:orientation="vertical">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <ImageView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_centerInParent="true"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/img_bg_top" />
+
+                                <androidx.appcompat.widget.Toolbar
+                                    android:id="@+id/toolbar"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="?attr/actionBarSize"
+                                    android:layout_marginTop="25dp"
+                                    android:theme="@style/ToolbarStyle" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="200dp"
+                                    android:layout_below="@+id/toolbar"
+                                    android:layout_marginTop="-32dp"
+                                    android:gravity="center_vertical"
+                                    android:orientation="vertical"
+                                    android:paddingStart="15dp"
+                                    android:paddingEnd="10dp"
+                                    android:paddingBottom="35dp">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/biko_regular_400"
+                                        android:text="Welcome"
+                                        android:textColor="@color/ltgrey" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/kingthings_exeter"
+                                        android:text="Emaan"
+                                        android:textColor="#444f50"
+                                        android:textSize="28dp" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="3dp"
+                                        android:fontFamily="@font/biko_regular_400"
+                                        android:text="All the prayers in this have been\ntaken from quran."
+                                        android:textColor="@color/grey"
+                                        android:textSize="12dp" />
+
+                                    <LinearLayout
+                                        android:id="@+id/btnDua"
+                                        android:layout_width="100dp"
+                                        android:layout_height="40dp"
+                                        android:layout_marginTop="8dp"
+                                        android:background="@drawable/round_corner_square_5"
+                                        android:gravity="center_vertical"
+                                        android:paddingStart="10dp"
+                                        android:paddingEnd="10dp">
+
+                                        <TextView
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:layout_weight="1"
+                                            android:fontFamily="@font/biko_regular_400"
+                                            android:text="Change theme"
+                                            android:textColor="@color/white" />
+
+                                        <ImageView
+                                            android:layout_width="14dp"
+                                            android:layout_height="14dp"
+                                            android:src="@drawable/ic_arrow" />
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </RelativeLayout>
+                        </LinearLayout>
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnAllPrayer"
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginEnd="25dp">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp">
+
+                            <!-- Main container: horizontal, weight-based -->
+                            <LinearLayout
+                                android:id="@+id/llPrayerTime"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="horizontal"
+                                android:background="#4BD1CCCC"
+                                android:padding="10dp">
+
+                                <!-- LEFT SECTION -->
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:gravity="center_vertical"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/biko_regular_400"
+                                        android:text="Next Prayer at"
+                                        android:textColor="@color/green"
+                                        android:textSize="12sp" />
+
+                                    <TextView
+                                        android:id="@+id/tvNextPrayer"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/biko_bold_700"
+                                        android:text=""
+                                        android:textColor="@color/grey"
+                                        android:textSize="12sp" />
+                                </LinearLayout>
+
+                                <!-- CENTER SECTION: Circular Timer -->
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:gravity="center"
+                                    android:orientation="vertical">
+
+                                    <RelativeLayout
+                                        android:id="@+id/timerContainer"
+                                        android:layout_width="95dp"
+                                        android:layout_height="95dp">
+
+                                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                                            android:id="@+id/circularProgress"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:indeterminate="false"
+                                            app:indicatorSize="85dp"
+                                            app:indicatorInset="0dp"
+                                            app:trackThickness="8dp"
+                                            app:indicatorDirectionCircular="clockwise"
+                                            app:trackColor="#E0E0E0"
+                                            app:indicatorColor="#1A365D"
+                                            app:showAnimationBehavior="inward"
+                                            app:hideAnimationBehavior="inward" />
+
+                                        <!-- Timer text centered inside circle -->
+                                        <TextView
+                                            android:id="@+id/tvTimerRemaining"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_centerInParent="true"
+                                            android:fontFamily="@font/biko_regular_400"
+                                            android:textColor="#1A365D"
+                                            android:gravity="left"
+                                            android:textSize="14sp"
+                                            android:textStyle="bold" />
+
+                                    </RelativeLayout>
+                                </LinearLayout>
+
+                                <!-- RIGHT SECTION -->
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:gravity="center_vertical"
+                                    android:orientation="vertical">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/biko_regular_400"
+                                        android:text="After that Prayer"
+                                        android:textAlignment="textEnd"
+                                        android:textColor="@color/green"
+                                        android:textSize="12sp" />
+
+                                    <TextView
+                                        android:id="@+id/tvAfterPrayer"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/biko_bold_700"
+                                        android:text=""
+                                        android:textAlignment="textEnd"
+                                        android:textColor="@color/grey"
+                                        android:textSize="12sp" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- LOADING OVERLAY (optional, centered on top) -->
+                            <RelativeLayout
+                                android:id="@+id/llLoadingData"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:visibility="gone"
+                                android:background="#80FFFFFF">
+
+                                <ProgressBar
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerInParent="true" />
+                            </RelativeLayout>
+
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginTop="30dp"
+                        android:layout_weight="0.45"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <ScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="15dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:paddingStart="15dp"
+                                    android:paddingEnd="15dp">
+
+                                    <RelativeLayout
+                                        android:id="@+id/btnQiblaCompass1"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="5dp"
+                                        android:layout_marginEnd="5dp"
+                                        android:layout_weight="1">
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_marginStart="1dp">
+
+                                            <com.google.android.material.card.MaterialCardView
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                app:cardCornerRadius="10dp"
+                                                app:cardElevation="0dp"
+                                                app:strokeColor="@color/white2"
+                                                app:strokeWidth="1dp">
+
+                                                <LinearLayout
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="match_parent"
+                                                    android:orientation="vertical"
+                                                    android:padding="10dp">
+
+                                                    <TextView
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:fontFamily="@font/biko_bold_700"
+                                                        android:text="Qibla"
+                                                        android:textColor="@color/grey"
+                                                        android:textSize="16dp" />
+
+                                                    <TextView
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:layout_marginTop="5dp"
+                                                        android:fontFamily="@font/biko_regular_400"
+                                                        android:text="Compass"
+                                                        android:textColor="@color/green"
+                                                        android:textSize="12dp" />
+
+                                                    <LinearLayout
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"
+                                                        android:layout_marginTop="20dp"
+                                                        android:gravity="end|center_vertical">
+
+                                                        <TextView
+                                                            android:layout_width="wrap_content"
+                                                            android:layout_height="wrap_content"
+                                                            android:fontFamily="@font/biko_regular_400"
+                                                            android:text="More"
+                                                            android:textColor="@color/green"
+                                                            android:textSize="12dp" />
+
+                                                        <ImageView
+                                                            android:layout_width="wrap_content"
+                                                            android:layout_height="wrap_content"
+                                                            android:layout_marginStart="5dp"
+                                                            android:src="@drawable/ic_arrow_right" />
+                                                    </LinearLayout>
+                                                </LinearLayout>
+                                            </com.google.android.material.card.MaterialCardView>
+                                        </LinearLayout>
+
+                                        <View
+                                            android:layout_width="4dp"
+                                            android:layout_height="50dp"
+                                            android:layout_centerVertical="true"
+                                            android:background="@drawable/round_corner" />
+                                    </RelativeLayout>
+
+                                    <RelativeLayout
+                                        android:id="@+id/btnZakat2"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="5dp"
+                                        android:layout_marginEnd="5dp"
+                                        android:layout_weight="1">
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_marginStart="1dp">
+
+                                            <com.google.android.material.card.MaterialCardView
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                app:cardCornerRadius="10dp"
+                                                app:cardElevation="0dp"
+                                                app:strokeColor="@color/white2"
+                                                app:strokeWidth="1dp">
+
+                                                <LinearLayout
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="match_parent"
+                                                    android:orientation="vertical"
+                                                    android:padding="10dp">
+
+                                                    <TextView
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:fontFamily="@font/biko_bold_700"
+                                                        android:text="Zakat"
+                                                        android:textColor="@color/grey"
+                                                        android:textSize="16dp" />
+
+                                                    <TextView
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:layout_marginTop="5dp"
+                                                        android:fontFamily="@font/biko_regular_400"
+                                                        android:text="Calculation"
+                                                        android:textColor="@color/green"
+                                                        android:textSize="12dp" />
+
+                                                    <LinearLayout
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"
+                                                        android:layout_marginTop="20dp"
+                                                        android:gravity="end|center_vertical">
+
+                                                        <TextView
+                                                            android:layout_width="wrap_content"
+                                                            android:layout_height="wrap_content"
+                                                            android:fontFamily="@font/biko_regular_400"
+                                                            android:text="More"
+                                                            android:textColor="@color/green"
+                                                            android:textSize="12dp" />
+
+                                                        <ImageView
+                                                            android:layout_width="wrap_content"
+                                                            android:layout_height="wrap_content"
+                                                            android:layout_marginStart="5dp"
+                                                            android:src="@drawable/ic_arrow_right" />
+                                                    </LinearLayout>
+                                                </LinearLayout>
+                                            </com.google.android.material.card.MaterialCardView>
+                                        </LinearLayout>
+
+                                        <View
+                                            android:layout_width="4dp"
+                                            android:layout_height="50dp"
+                                            android:layout_centerVertical="true"
+                                            android:background="@drawable/round_corner" />
+                                    </RelativeLayout>
+
+                                    <RelativeLayout
+                                        android:id="@+id/btnNotificationSetting"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="5dp"
+                                        android:layout_marginEnd="5dp"
+                                        android:layout_weight="1">
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_marginStart="1dp">
+
+                                            <com.google.android.material.card.MaterialCardView
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                app:cardCornerRadius="10dp"
+                                                app:cardElevation="0dp"
+                                                app:strokeColor="@color/white2"
+                                                app:strokeWidth="1dp">
+
+                                                <LinearLayout
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="match_parent"
+                                                    android:orientation="vertical"
+                                                    android:padding="10dp">
+
+                                                    <TextView
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:fontFamily="@font/biko_bold_700"
+                                                        android:text="Setting"
+                                                        android:textColor="@color/grey"
+                                                        android:textSize="16dp" />
+
+                                                    <TextView
+                                                        android:layout_width="wrap_content"
+                                                        android:layout_height="wrap_content"
+                                                        android:layout_marginTop="5dp"
+                                                        android:fontFamily="@font/biko_regular_400"
+                                                        android:text="Notifications"
+                                                        android:textColor="@color/green"
+                                                        android:textSize="12dp" />
+
+                                                    <LinearLayout
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"
+                                                        android:layout_marginTop="20dp"
+                                                        android:gravity="end|center_vertical">
+
+                                                        <TextView
+                                                            android:layout_width="wrap_content"
+                                                            android:layout_height="wrap_content"
+                                                            android:fontFamily="@font/biko_regular_400"
+                                                            android:text="More"
+                                                            android:textColor="@color/green"
+                                                            android:textSize="12dp" />
+
+                                                        <ImageView
+                                                            android:layout_width="wrap_content"
+                                                            android:layout_height="wrap_content"
+                                                            android:layout_marginStart="5dp"
+                                                            android:src="@drawable/ic_arrow_right" />
+                                                    </LinearLayout>
+                                                </LinearLayout>
+                                            </com.google.android.material.card.MaterialCardView>
+                                        </LinearLayout>
+
+                                        <View
+                                            android:layout_width="4dp"
+                                            android:layout_height="50dp"
+                                            android:layout_centerVertical="true"
+                                            android:background="@drawable/round_corner" />
+                                    </RelativeLayout>
+                                </LinearLayout>
+
+                                <!--                                <LinearLayout-->
+                                <!--                                    android:layout_width="match_parent"-->
+                                <!--                                    android:layout_height="150dp"-->
+                                <!--                                    android:layout_marginTop="10dp"-->
+                                <!--                                    android:background="@drawable/img_hajj_journey"-->
+                                <!--                                    android:gravity="center_vertical"-->
+                                <!--                                    android:orientation="vertical"-->
+                                <!--                                    android:paddingStart="15dp"-->
+                                <!--                                    android:paddingEnd="15dp">-->
+
+                                <!--                                    <TextView-->
+                                <!--                                        android:layout_width="wrap_content"-->
+                                <!--                                        android:layout_height="wrap_content"-->
+                                <!--                                        android:fontFamily="@font/biko_regular_400"-->
+                                <!--                                        android:text="Hajj Journey"-->
+                                <!--                                        android:textColor="@color/white"-->
+                                <!--                                        android:textSize="24dp" />-->
+
+                                <!--                                    <TextView-->
+                                <!--                                        android:layout_width="wrap_content"-->
+                                <!--                                        android:layout_height="wrap_content"-->
+                                <!--                                        android:layout_marginTop="10dp"-->
+                                <!--                                        android:fontFamily="@font/biko_regular_400"-->
+                                <!--                                        android:text="Details about Hajj Pilgrimage\nwith Map"-->
+                                <!--                                        android:textColor="@color/green" />-->
+
+                                <!--                                    <LinearLayout-->
+                                <!--                                        android:id="@+id/btnHajj"-->
+                                <!--                                        android:layout_width="130dp"-->
+                                <!--                                        android:layout_height="35dp"-->
+                                <!--                                        android:layout_marginTop="10dp"-->
+                                <!--                                        android:background="@drawable/round_corner_square_5"-->
+                                <!--                                        android:gravity="center">-->
+
+                                <!--                                        <TextView-->
+                                <!--                                            android:layout_width="wrap_content"-->
+                                <!--                                            android:layout_height="wrap_content"-->
+                                <!--                                            android:fontFamily="@font/biko_regular_400"-->
+                                <!--                                            android:text="Start Journey"-->
+                                <!--                                            android:textColor="@color/white" />-->
+
+                                <!--                                        <ImageView-->
+                                <!--                                            android:layout_width="14dp"-->
+                                <!--                                            android:layout_height="14dp"-->
+                                <!--                                            android:layout_marginStart="10dp"-->
+                                <!--                                            android:src="@drawable/ic_arrow" />-->
+                                <!--                                    </LinearLayout>-->
+                                <!--                                </LinearLayout>-->
+
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="15dp"
+                                    android:orientation="vertical"
+                                    android:paddingStart="15dp"
+                                    android:paddingEnd="15dp">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/biko_regular_400"
+                                        android:text="Other’s"
+                                        android:textColor="@color/dgreen"
+                                        android:textSize="24dp" />
+
+                                    <LinearLayout
+                                        android:id="@+id/AlQuran"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="10dp">
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <ImageView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:src="@drawable/ic_quran" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_marginStart="10dp"
+                                            android:layout_marginEnd="10dp"
+                                            android:layout_weight="1"
+                                            android:gravity="center_vertical"
+                                            android:orientation="vertical">
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/biko_regular_400"
+                                                android:text="Read book of"
+                                                android:textColor="@color/green"
+                                                android:textSize="12dp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="5dp"
+                                                android:fontFamily="@font/biko_bold_700"
+                                                android:text="Quran"
+                                                android:textColor="@color/grey"
+                                                android:textSize="16dp" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <LinearLayout
+                                                android:layout_width="100dp"
+                                                android:layout_height="35dp"
+                                                android:background="@drawable/round_corner_square_5"
+                                                android:backgroundTint="@color/ltwhite"
+                                                android:gravity="center">
+
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:fontFamily="@font/biko_regular_400"
+                                                    android:text="Read"
+                                                    android:textColor="@color/grey" />
+
+                                                <ImageView
+                                                    android:layout_width="14dp"
+                                                    android:layout_height="14dp"
+                                                    android:layout_marginStart="20dp"
+                                                    android:src="@drawable/ic_arrow" />
+                                            </LinearLayout>
+                                        </LinearLayout>
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:id="@+id/btnTabish"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="10dp">
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <ImageView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:src="@drawable/ic_count_tasbih" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_marginStart="10dp"
+                                            android:layout_marginEnd="10dp"
+                                            android:layout_weight="1"
+                                            android:gravity="center_vertical"
+                                            android:orientation="vertical">
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/biko_regular_400"
+                                                android:text="Count the"
+                                                android:textColor="@color/green"
+                                                android:textSize="12dp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="5dp"
+                                                android:fontFamily="@font/biko_bold_700"
+                                                android:text="Tasbih"
+                                                android:textColor="@color/grey"
+                                                android:textSize="16dp" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <LinearLayout
+                                                android:layout_width="100dp"
+                                                android:layout_height="35dp"
+                                                android:background="@drawable/round_corner_square_5"
+                                                android:backgroundTint="@color/ltwhite"
+                                                android:gravity="center">
+
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:fontFamily="@font/biko_regular_400"
+                                                    android:text="Count"
+                                                    android:textColor="@color/grey" />
+
+                                                <ImageView
+                                                    android:layout_width="14dp"
+                                                    android:layout_height="14dp"
+                                                    android:layout_marginStart="20dp"
+                                                    android:src="@drawable/ic_arrow" />
+                                            </LinearLayout>
+                                        </LinearLayout>
+                                    </LinearLayout>
+
+                                    <LinearLayout
+                                        android:id="@+id/btnDua99AllahName"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="10dp">
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <ImageView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:src="@drawable/ic_99_name_of_allah" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_marginStart="10dp"
+                                            android:layout_marginEnd="10dp"
+                                            android:layout_weight="1"
+                                            android:gravity="center_vertical"
+                                            android:orientation="vertical">
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/biko_regular_400"
+                                                android:text="99 Name of"
+                                                android:textColor="@color/green"
+                                                android:textSize="12dp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="5dp"
+                                                android:fontFamily="@font/biko_bold_700"
+                                                android:text="Allah"
+                                                android:textColor="@color/grey"
+                                                android:textSize="16dp" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <LinearLayout
+                                                android:layout_width="100dp"
+                                                android:layout_height="35dp"
+                                                android:background="@drawable/round_corner_square_5"
+                                                android:backgroundTint="@color/ltwhite"
+                                                android:gravity="center">
+
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:fontFamily="@font/biko_regular_400"
+                                                    android:text="Name’s"
+                                                    android:textColor="@color/grey" />
+
+                                                <ImageView
+                                                    android:layout_width="14dp"
+                                                    android:layout_height="14dp"
+                                                    android:layout_marginStart="20dp"
+                                                    android:src="@drawable/ic_arrow" />
+                                            </LinearLayout>
+                                        </LinearLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                    </LinearLayout>
+
+
+
+                                    <LinearLayout
+                                        android:id="@+id/btnHajj"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="10dp">
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <ImageView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:src="@drawable/ic_hajj_umrah" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_marginStart="10dp"
+                                            android:layout_marginEnd="10dp"
+                                            android:layout_weight="1"
+                                            android:gravity="center_vertical"
+                                            android:orientation="vertical">
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/biko_regular_400"
+                                                android:text="Hajj Guide"
+                                                android:textColor="@color/green"
+                                                android:textSize="12dp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="5dp"
+                                                android:fontFamily="@font/biko_bold_700"
+                                                android:text="Hajj"
+                                                android:textColor="@color/grey"
+                                                android:textSize="16dp" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <LinearLayout
+                                                android:layout_width="100dp"
+                                                android:layout_height="35dp"
+                                                android:background="@drawable/round_corner_square_5"
+                                                android:backgroundTint="@color/ltwhite"
+                                                android:gravity="center">
+
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:fontFamily="@font/biko_regular_400"
+                                                    android:text="Journey"
+                                                    android:textColor="@color/grey" />
+
+                                                <ImageView
+                                                    android:layout_width="14dp"
+                                                    android:layout_height="14dp"
+                                                    android:layout_marginStart="20dp"
+                                                    android:src="@drawable/ic_arrow" />
+                                            </LinearLayout>
+                                        </LinearLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                    </LinearLayout>
+
+
+
+                                    <LinearLayout
+                                        android:id="@+id/btnZakat"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="10dp">
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <ImageView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:src="@drawable/ic_finance_wealth" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_marginStart="10dp"
+                                            android:layout_marginEnd="10dp"
+                                            android:layout_weight="1"
+                                            android:gravity="center_vertical"
+                                            android:orientation="vertical">
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/biko_regular_400"
+                                                android:text="Zakat Calculator"
+                                                android:textColor="@color/green"
+                                                android:textSize="12dp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="5dp"
+                                                android:fontFamily="@font/biko_bold_700"
+                                                android:text="Zakat"
+                                                android:textColor="@color/grey"
+                                                android:textSize="16dp" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <LinearLayout
+                                                android:layout_width="100dp"
+                                                android:layout_height="35dp"
+                                                android:background="@drawable/round_corner_square_5"
+                                                android:backgroundTint="@color/ltwhite"
+                                                android:gravity="center"
+                                                tools:ignore="UselessParent">
+
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:fontFamily="@font/biko_regular_400"
+                                                    android:text="Calculator"
+                                                    android:textColor="@color/grey" />
+
+                                                <ImageView
+                                                    android:layout_width="14dp"
+                                                    android:layout_height="14dp"
+                                                    android:layout_marginStart="20dp"
+                                                    android:src="@drawable/ic_arrow" />
+                                            </LinearLayout>
+                                        </LinearLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                    </LinearLayout>
+
+
+
+
+
+                                    <LinearLayout
+                                        android:id="@+id/btnQiblaCompass"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="10dp">
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <ImageView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:src="@drawable/ic_mosque" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_marginStart="10dp"
+                                            android:layout_marginEnd="10dp"
+                                            android:layout_weight="1"
+                                            android:gravity="center_vertical"
+                                            android:orientation="vertical">
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/biko_regular_400"
+                                                android:text="Qibla"
+                                                android:textColor="@color/green"
+                                                android:textSize="12dp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="5dp"
+                                                android:fontFamily="@font/biko_bold_700"
+                                                android:text="Compass"
+                                                android:textColor="@color/grey"
+                                                android:textSize="16dp" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <LinearLayout
+                                                android:layout_width="100dp"
+                                                android:layout_height="35dp"
+                                                android:background="@drawable/round_corner_square_5"
+                                                android:backgroundTint="@color/ltwhite"
+                                                android:gravity="center"
+                                                tools:ignore="UselessParent">
+
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:fontFamily="@font/biko_regular_400"
+                                                    android:text="Calculator"
+                                                    android:textColor="@color/grey" />
+
+                                                <ImageView
+                                                    android:layout_width="14dp"
+                                                    android:layout_height="14dp"
+                                                    android:layout_marginStart="20dp"
+                                                    android:src="@drawable/ic_arrow" />
+                                            </LinearLayout>
+                                        </LinearLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                    </LinearLayout>
+
+
+
+
+                                    <LinearLayout
+                                        android:id="@+id/btnHijriCalender"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="10dp">
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <ImageView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:src="@drawable/ic_mosque" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_marginStart="10dp"
+                                            android:layout_marginEnd="10dp"
+                                            android:layout_weight="1"
+                                            android:gravity="center_vertical"
+                                            android:orientation="vertical">
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/biko_regular_400"
+                                                android:text="Hajri"
+                                                android:textColor="@color/green"
+                                                android:textSize="12dp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="5dp"
+                                                android:fontFamily="@font/biko_bold_700"
+                                                android:text="Hajri Calendar"
+                                                android:textColor="@color/grey"
+                                                android:textSize="16dp" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <LinearLayout
+                                                android:layout_width="100dp"
+                                                android:layout_height="35dp"
+                                                android:background="@drawable/ic_quran"
+                                                android:backgroundTint="@color/ltwhite"
+                                                android:gravity="center"
+                                                tools:ignore="UselessParent">
+
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:fontFamily="@font/biko_regular_400"
+                                                    android:text="Calendar"
+                                                    android:textColor="@color/grey" />
+
+                                                <ImageView
+                                                    android:layout_width="14dp"
+                                                    android:layout_height="14dp"
+                                                    android:layout_marginStart="20dp"
+                                                    android:src="@drawable/ic_arrow" />
+                                            </LinearLayout>
+
+                                        </LinearLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                    </LinearLayout>
+
+
+
+                                    <LinearLayout
+                                        android:id="@+id/btnHijriCalener1"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="10dp">
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <ImageView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:src="@drawable/ic_mosque" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="match_parent"
+                                            android:layout_marginStart="10dp"
+                                            android:layout_marginEnd="10dp"
+                                            android:layout_weight="1"
+                                            android:gravity="center_vertical"
+                                            android:orientation="vertical">
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:fontFamily="@font/biko_regular_400"
+                                                android:text="Verses"
+                                                android:textColor="@color/green"
+                                                android:textSize="12dp" />
+
+                                            <TextView
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="5dp"
+                                                android:fontFamily="@font/biko_bold_700"
+                                                android:text="Daily Verses"
+                                                android:textColor="@color/grey"
+                                                android:textSize="16dp" />
+                                        </LinearLayout>
+
+                                        <LinearLayout
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="match_parent"
+                                            android:gravity="center">
+
+                                            <LinearLayout
+                                                android:layout_width="100dp"
+                                                android:layout_height="35dp"
+                                                android:background="@drawable/ic_quran"
+                                                android:backgroundTint="@color/ltwhite"
+                                                android:gravity="center"
+                                                tools:ignore="UselessParent">
+
+                                                <TextView
+                                                    android:layout_width="wrap_content"
+                                                    android:layout_height="wrap_content"
+                                                    android:fontFamily="@font/biko_regular_400"
+                                                    android:text="AYAT"
+                                                    android:textColor="@color/grey" />
+
+                                                <ImageView
+                                                    android:layout_width="14dp"
+                                                    android:layout_height="14dp"
+                                                    android:layout_marginStart="20dp"
+                                                    android:src="@drawable/ic_arrow" />
+                                            </LinearLayout>
+
+                                        </LinearLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                    </LinearLayout>
+
+
+                                </LinearLayout>
+                            </LinearLayout>
+                        </ScrollView>
+                    </LinearLayout>
+                </LinearLayout>
+            </RelativeLayout>
+
+
+        </LinearLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+
+
+</RelativeLayout>
